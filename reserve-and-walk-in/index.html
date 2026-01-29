@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | Vanguard Clinic Georgetown</title>
+    <meta name="description" content="Book an appointment or walk in to Vanguard Clinic in Georgetown, Ontario.">
+    <link rel="canonical" href="https://vanguardclinics.ca/reserve-and-walk-in/">
+    <link rel="icon" href="/public/images/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #4792CF; --primary-dark: #2F6AA8; --primary-light: #e8f4fc; --secondary: #ff6b35; --text-dark: #1a1a1a; --text-gray: #666666; --white: #ffffff; --border: #e5e5e5; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; color: var(--text-dark); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        .top-bar { background: var(--primary); color: var(--white); text-align: center; padding: 10px 20px; font-size: 14px; }
+        .top-bar a { color: var(--white); text-decoration: underline; font-weight: 500; }
+        .header { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary); }
+        .nav { display: flex; gap: 35px; }
+        .nav a { color: var(--text-dark); font-weight: 500; font-size: 15px; transition: color 0.2s; }
+        .nav a:hover { color: var(--primary); }
+        .header-actions { display: flex; gap: 12px; }
+        .btn { padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; transition: all 0.2s; border: none; display: inline-block; cursor: pointer; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary-light); }
+        .btn-primary { background: var(--primary); color: var(--white); }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .mobile-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 10px; }
+        .mobile-toggle span { width: 24px; height: 2px; background: var(--text-dark); transition: all 0.3s; }
+        .mobile-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .mobile-toggle.active span:nth-child(2) { opacity: 0; }
+        .mobile-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .mobile-nav { display: none; background: var(--white); border-top: 1px solid var(--border); padding: 20px; }
+        .mobile-nav.active { display: block; }
+        .mobile-nav a { display: block; padding: 15px 0; border-bottom: 1px solid var(--border); font-weight: 500; }
+        .mobile-nav .btn { width: 100%; text-align: center; margin-top: 15px; }
+
+        .page-header { background: var(--primary); padding: 60px 20px; text-align: center; color: var(--white); }
+        .page-header h1 { font-size: 42px; font-weight: 700; margin-bottom: 15px; }
+        .page-header p { font-size: 18px; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        .content-section { padding: 80px 20px; }
+        .content-inner { max-width: 900px; margin: 0 auto; }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+        .option-card { background: var(--white); border: 2px solid var(--border); border-radius: 20px; padding: 45px; text-align: center; transition: all 0.3s; }
+        .option-card:hover { border-color: var(--primary); box-shadow: 0 20px 40px rgba(0, 132, 126, 0.1); }
+        .option-card.featured { border-color: var(--primary); background: var(--primary-light); }
+        .option-card .icon { font-size: 56px; margin-bottom: 25px; }
+        .option-card h2 { font-size: 26px; font-weight: 700; margin-bottom: 15px; }
+        .option-card p { color: var(--text-gray); margin-bottom: 25px; line-height: 1.7; }
+        .option-card .btn { padding: 16px 40px; }
+
+        .info-section { background: var(--primary-light); border-radius: 20px; padding: 50px; margin-bottom: 60px; }
+        .info-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 25px; text-align: center; }
+        .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .info-item { text-align: center; }
+        .info-item .icon { font-size: 40px; margin-bottom: 15px; }
+        .info-item h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+        .info-item p { color: var(--text-gray); font-size: 15px; }
+
+        .form-section { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 50px; }
+        .form-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 30px; text-align: center; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .form-group { margin-bottom: 0; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group label { display: block; font-weight: 500; margin-bottom: 10px; color: var(--text-dark); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px; font-family: inherit; transition: border-color 0.2s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+        .form-section .btn { width: 100%; padding: 18px; margin-top: 25px; font-size: 16px; }
+
+        .footer { background: #1a1a1a; color: var(--white); padding: 60px 20px 30px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand p { color: #999; margin-top: 15px; line-height: 1.7; }
+        .footer h4 { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
+        .footer ul { list-style: none; }
+        .footer li { margin-bottom: 12px; }
+        .footer a { color: #999; transition: color 0.2s; }
+        .footer a:hover { color: var(--primary); }
+        .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 30px; border-top: 1px solid #333; text-align: center; color: #666; font-size: 14px; }
+
+        @media (max-width: 992px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav, .header-actions { display: none; }
+            .mobile-toggle { display: flex; }
+            .page-header h1 { font-size: 32px; }
+            .page-header { padding: 40px 20px; }
+            .content-section { padding: 50px 20px; }
+            .option-card, .info-section, .form-section { padding: 30px 20px; }
+            .footer-inner { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">Walk-ins welcome! No appointment needed. <a href="/services/ekg-walk-in/">Learn more →</a></div>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="logo"><img src="/wp-content/images/vanguard-logo.png" alt="Vanguard Clinic" height="55"></a>
+            <nav class="nav">
+                <a href="/">Home</a>
+                <a href="/about-us/">About Us</a>
+                <a href="/services/">Services</a>
+                <a href="/contact-us/">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a href="/contact-us/" class="btn btn-outline">Find Clinic</a>
+                <a href="https://vanguardpharmacy.ca/" class="btn btn-primary" target="_blank">Vanguard Pharmacy</a>
+            </div>
+            <div class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></div>
+        </div>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="/">Home</a>
+            <a href="/about-us/">About Us</a>
+            <a href="/services/">Services</a>
+            <a href="/contact-us/">Contact</a>
+            <a href="/contact-us/" class="btn btn-outline">Find Clinic</a>
+            <a href="https://vanguardpharmacy.ca/" class="btn btn-primary" target="_blank">Vanguard Pharmacy</a>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <h1>Book Your Visit</h1>
+        <p>Reserve your spot or simply walk in — we're here to help.</p>
+    </section>
+
+    <section class="content-section">
+        <div class="content-inner">
+            <div class="options-grid">
+                <div class="option-card featured">
+                    <div class="icon">🏃</div>
+                    <h2>Walk-In</h2>
+                    <p>No appointment needed! Simply walk into our clinic during operating hours.</p>
+                    <a href="/contact-us/" class="btn btn-primary">Get Directions</a>
+                </div>
+                <div class="option-card">
+                    <div class="icon">📅</div>
+                    <h2>Reserve a Spot</h2>
+                    <p>Want to minimize wait time? Reserve a spot online.</p>
+                    <a href="#reserve-form" class="btn btn-outline">Reserve Now</a>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>What to Bring</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="icon">💳</div>
+                        <h3>Health Card</h3>
+                        <p>Valid Ontario Health Card (OHIP)</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">📋</div>
+                        <h3>Medications List</h3>
+                        <p>Current medications you're taking</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="icon">📝</div>
+                        <h3>Symptoms</h3>
+                        <p>Notes about your symptoms</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section" id="reserve-form">
+                <h2>Reserve Your Spot</h2>
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Preferred Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service</label>
+                            <select id="service" name="service" required>
+                                <option value="">Select a service</option>
+                                <option value="walk-in">Walk-In Clinic</option>
+                                <option value="family">Family Practice</option>
+                                <option value="pediatric">Children's Urgent Care</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="reason">Reason for Visit</label>
+                            <textarea id="reason" name="reason" placeholder="Briefly describe your reason..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Reserve My Spot</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="/wp-content/images/vanguard-logo.png" alt="Vanguard Clinic" height="40" style="filter: brightness(0) invert(1);">
+                <p>Your trusted partner in health. Providing quality walk-in clinic services for the Georgetown community.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about-us/">About Us</a></li>
+                    <li><a href="/services/">Services</a></li>
+                    <li><a href="/contact-us/">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="/services/ekg-walk-in/">Walk-In Clinic</a></li>
+                    <li><a href="/services/family-practice/">Family Practice</a></li>
+                    <li><a href="/services/childrens-urgent-care/">Children's Urgent Care</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/terms-of-use/">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> Vanguard Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileToggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.getElementById('mobileNav').classList.toggle('active');
+        });
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

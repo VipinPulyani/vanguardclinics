@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanguard Clinic | Walk-In Medical Care Georgetown, Ontario</title>
+    <meta name="description" content="Vanguard Walk-In Clinic in Georgetown, Ontario. Walk-in medical care, family practice, and children's urgent care. No appointment needed.">
+    <link rel="canonical" href="https://vanguardclinics.ca/">
+    <meta property="og:title" content="Vanguard Clinic | Walk-In Medical Care Georgetown">
+    <meta property="og:description" content="Walk-in medical care, family practice, and children's urgent care in Georgetown, Ontario.">
+    <link rel="icon" href="/public/images/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4792CF;
+            --primary-dark: #2F6AA8;
+            --primary-light: #e8f4fc;
+            --secondary: #ff6b35;
+            --text-dark: #1a1a1a;
+            --text-gray: #666666;
+            --text-light: #999999;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --border: #e5e5e5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 14px;
+        }
+        .top-bar a {
+            color: var(--white);
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo img {
+            height: 70px;
+        }
+        .nav {
+            display: flex;
+            gap: 35px;
+        }
+        .nav a {
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+        .nav a:hover {
+            color: var(--primary);
+        }
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary-light);
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Mobile Menu */
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-dark);
+            transition: all 0.3s;
+        }
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+        .mobile-nav {
+            display: none;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            padding: 20px;
+        }
+        .mobile-nav.active {
+            display: block;
+        }
+        .mobile-nav a {
+            display: block;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        .mobile-nav .btn {
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--white) 100%);
+            padding: 60px 20px 80px;
+        }
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .hero-buttons .btn {
+            padding: 16px 32px;
+            font-size: 16px;
+        }
+        .hero-image {
+            position: relative;
+        }
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(71, 146, 207, 0.15);
+        }
+        .hero-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: var(--white);
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .hero-badge span {
+            display: block;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .hero-badge small {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Services */
+        .services {
+            padding: 80px 20px;
+            background: var(--white);
+        }
+        .services-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 18px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 35px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(71, 146, 207, 0.1);
+            transform: translateY(-5px);
+        }
+        .service-card.featured {
+            border: 2px solid var(--primary);
+            background: var(--primary-light);
+        }
+        .service-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 5px 40px;
+            font-size: 12px;
+            font-weight: 600;
+            transform: rotate(45deg);
+        }
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        .service-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        .service-card ul {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        .service-card li {
+            padding: 8px 0;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .service-card li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .service-card .btn {
+            width: 100%;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--primary);
+            padding: 80px 20px;
+            text-align: center;
+            color: var(--white);
+        }
+        .cta h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .cta p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta .btn {
+            background: var(--white);
+            color: var(--primary);
+            padding: 16px 40px;
+            font-size: 16px;
+        }
+        .cta .btn:hover {
+            background: var(--primary-light);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: var(--white);
+            padding: 60px 20px 30px;
+        }
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+        .footer-brand p {
+            color: #999;
+            margin-top: 15px;
+            line-height: 1.7;
+        }
+        .footer h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .footer ul {
+            list-style: none;
+        }
+        .footer li {
+            margin-bottom: 12px;
+        }
+        .footer a {
+            color: #999;
+            transition: color 0.2s;
+        }
+        .footer a:hover {
+            color: var(--primary);
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Image Banner */
+        .image-banner {
+            position: relative;
+            height: 500px;
+            background: url('/wp-content/uploads/2023/04/on_carousel-1-1.jpg') center center / cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .image-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(47, 106, 168, 0.85) 0%, rgba(71, 146, 207, 0.75) 100%);
+        }
+        .image-banner-content {
+            position: relative;
+            z-index: 1;
+            color: var(--white);
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        .image-banner-content h1 {
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .image-banner-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        .image-banner-content .btn {
+            margin: 0 10px 10px 0;
+            padding: 16px 36px;
+            font-size: 16px;
+        }
+        .image-banner-content .btn-white {
+            background: var(--white);
+            color: var(--primary);
+        }
+        .image-banner-content .btn-white:hover {
+            background: var(--primary-light);
+        }
+        .image-banner-content .btn-outline-white {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+        .image-banner-content .btn-outline-white:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Announcement Banner */
+        .announcement-banner {
+            background: linear-gradient(135deg, #2F6AA8 0%, #4792CF 100%);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+        .announcement-banner-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .announcement-banner .badge {
+            background: #ff6b35;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .announcement-banner h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+        .announcement-banner p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 15px;
+        }
+        .announcement-banner .location-icon {
+            font-size: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-image {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .hero-badge {
+                left: auto;
+                right: -10px;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .footer-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav, .header-actions {
+                display: none;
+            }
+            .mobile-toggle {
+                display: flex;
+            }
+            .top-bar {
+                font-size: 13px;
+                padding: 8px 15px;
+            }
+            .announcement-banner {
+                padding: 15px;
+            }
+            .announcement-banner-inner {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .announcement-banner h3 {
+                font-size: 16px;
+            }
+            .announcement-banner p {
+                font-size: 14px;
+            }
+            .image-banner {
+                height: 400px;
+            }
+            .image-banner-content h1 {
+                font-size: 32px;
+            }
+            .image-banner-content p {
+                font-size: 16px;
+            }
+            .image-banner-content .btn {
+                padding: 14px 28px;
+                font-size: 14px;
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+            .hero {
+                padding: 40px 20px 60px;
+            }
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            .hero-content p {
+                font-size: 16px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+            }
+            .hero-buttons .btn {
+                width: 100%;
+            }
+            .section-header h2 {
+                font-size: 28px;
+            }
+            .cta h2 {
+                font-size: 28px;
+            }
+            .footer-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        Walk-ins welcome! No appointment needed. <a href="/services/ekg-walk-in/">Learn more →</a>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <img src="/wp-content/images/vanguard-logo.png" alt="Vanguard Clinic" height="70">
+            </a>
+            <nav class="nav">
+                <a href="/">Home</a>
+                <a href="/about-us/">About Us</a>
+                <a href="/services/">Services</a>
+                <a href="/contact-us/">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a href="/contact-us/" class="btn btn-outline">Find Clinic</a>
+                <a href="https://vanguardpharmacy.ca/" class="btn btn-primary" target="_blank">Vanguard Pharmacy</a>
+            </div>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="/">Home</a>
+            <a href="/about-us/">About Us</a>
+            <a href="/services/">Services</a>
+            <a href="/contact-us/">Contact</a>
+            <a href="/contact-us/" class="btn btn-outline">Find Clinic</a>
+            <a href="https://vanguardpharmacy.ca/" class="btn btn-primary" target="_blank">Vanguard Pharmacy</a>
+        </nav>
+    </header>
+
+    <!-- Hanover Announcement Banner -->
+    <div class="announcement-banner">
+        <div class="announcement-banner-inner">
+            <span class="location-icon">📍</span>
+            <span class="badge">Coming Soon</span>
+            <h3>New Hanover Location!</h3>
+            <p>223 10th St, Hanover, ON N4N 1P2</p>
+        </div>
+    </div>
+
+    <!-- Image Banner -->
+    <section class="image-banner">
+        <div class="image-banner-content">
+            <h1>Welcome to Vanguard Clinic</h1>
+            <p>Your trusted health partner in Georgetown, Ontario. Providing quality walk-in care, family practice, and children's urgent care for our community.</p>
+            <div>
+                <a href="/services/" class="btn btn-white">Our Services</a>
+                <a href="/contact-us/" class="btn btn-outline-white">Find Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <h1>Quality <span>Walk-In Care</span> When You Need It</h1>
+                <p>Your neighborhood clinic in Georgetown, Ontario. Get fast, professional medical care for you and your family — no appointment necessary.</p>
+                <div class="hero-buttons">
+                    <a href="/services/ekg-walk-in/" class="btn btn-primary">Visit Walk-In Clinic</a>
+                    <a href="/contact-us/" class="btn btn-outline">Get Directions</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="/wp-content/uploads/2024/02/whmc1.jpg" alt="Vanguard Clinic" onerror="this.style.background='linear-gradient(135deg, #00847e, #006b66)'; this.style.height='400px';">
+                <div class="hero-badge">
+                    <span>Open Today</span>
+                    <small>Walk-ins Welcome</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services">
+        <div class="services-inner">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Comprehensive healthcare for the whole family</p>
+            </div>
+            <div class="services-grid">
+                <!-- Walk-In Clinic -->
+                <div class="service-card featured">
+                    <div class="service-icon">🏥</div>
+                    <h3>Walk-In Clinic</h3>
+                    <p>No appointment needed. Quick care for everyday health concerns.</p>
+                    <ul>
+                        <li>Minor illnesses & injuries</li>
+                        <li>Cold, flu & infections</li>
+                        <li>Quick health assessments</li>
+                    </ul>
+                    <a href="/services/ekg-walk-in/" class="btn btn-primary">Learn More</a>
+                </div>
+
+                <!-- Family Practice -->
+                <div class="service-card">
+                    <div class="service-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Family Practice</h3>
+                    <p>Comprehensive primary care for patients of all ages.</p>
+                    <ul>
+                        <li>Routine check-ups</li>
+                        <li>Preventive care</li>
+                        <li>Chronic disease management</li>
+                    </ul>
+                    <a href="/services/family-practice/" class="btn btn-outline">Learn More</a>
+                </div>
+
+                <!-- Children's Urgent Care -->
+                <div class="service-card">
+                    <div class="service-icon">👶</div>
+                    <h3>Children's Urgent Care</h3>
+                    <p>Specialized care for infants, children, and teens.</p>
+                    <ul>
+                        <li>Pediatric-trained staff</li>
+                        <li>Child-friendly environment</li>
+                        <li>Quick, compassionate care</li>
+                    </ul>
+                    <a href="/services/childrens-urgent-care/" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Need Care Today?</h2>
+        <p>Our walk-in clinic is open and ready to help. No appointment necessary.</p>
+        <a href="/contact-us/" class="btn">Find Our Location</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="/wp-content/images/vanguard-logo.png" alt="Vanguard Clinic" height="40" style="filter: brightness(0) invert(1);">
+                <p>Your trusted partner in health. Providing quality walk-in clinic services for the Georgetown community.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about-us/">About Us</a></li>
+                    <li><a href="/services/">Services</a></li>
+                    <li><a href="/contact-us/">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="/services/ekg-walk-in/">Walk-In Clinic</a></li>
+                    <li><a href="/services/family-practice/">Family Practice</a></li>
+                    <li><a href="/services/childrens-urgent-care/">Children's Urgent Care</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/terms-of-use/">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> Vanguard Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const toggle = document.getElementById('mobileToggle');
+        const nav = document.getElementById('mobileNav');
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+
+        // Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

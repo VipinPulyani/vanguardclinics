@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Vanguard Clinic Georgetown</title>
+    <meta name="description" content="Contact Vanguard Clinic in Georgetown, Ontario. Find our address, phone number, and hours of operation.">
+    <link rel="canonical" href="https://vanguardclinics.ca/contact-us/">
+    <link rel="icon" href="/public/images/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #4792CF; --primary-dark: #2F6AA8; --primary-light: #e8f4fc; --secondary: #ff6b35; --text-dark: #1a1a1a; --text-gray: #666666; --white: #ffffff; --border: #e5e5e5; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; color: var(--text-dark); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        .top-bar { background: var(--primary); color: var(--white); text-align: center; padding: 10px 20px; font-size: 14px; }
+        .top-bar a { color: var(--white); text-decoration: underline; font-weight: 500; }
+        .header { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+        .header-inner { max-width: 1200px; margin: 0 auto; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary); }
+        .nav { display: flex; gap: 35px; }
+        .nav a { color: var(--text-dark); font-weight: 500; font-size: 15px; transition: color 0.2s; }
+        .nav a:hover { color: var(--primary); }
+        .header-actions { display: flex; gap: 12px; }
+        .btn { padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; transition: all 0.2s; border: none; display: inline-block; cursor: pointer; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary-light); }
+        .btn-primary { background: var(--primary); color: var(--white); }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .mobile-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 10px; }
+        .mobile-toggle span { width: 24px; height: 2px; background: var(--text-dark); transition: all 0.3s; }
+        .mobile-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .mobile-toggle.active span:nth-child(2) { opacity: 0; }
+        .mobile-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .mobile-nav { display: none; background: var(--white); border-top: 1px solid var(--border); padding: 20px; }
+        .mobile-nav.active { display: block; }
+        .mobile-nav a { display: block; padding: 15px 0; border-bottom: 1px solid var(--border); font-weight: 500; }
+        .mobile-nav .btn { width: 100%; text-align: center; margin-top: 15px; }
+
+        .page-header { background: var(--primary); padding: 60px 20px; text-align: center; color: var(--white); }
+        .page-header h1 { font-size: 42px; font-weight: 700; margin-bottom: 15px; }
+        .page-header p { font-size: 18px; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        .content-section { padding: 80px 20px; }
+        .content-inner { max-width: 1000px; margin: 0 auto; }
+
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+
+        .contact-info h2 { font-size: 28px; font-weight: 700; margin-bottom: 30px; }
+        .info-card { background: var(--primary-light); padding: 30px; border-radius: 16px; margin-bottom: 25px; }
+        .info-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 15px; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        .info-card p { color: var(--text-gray); line-height: 1.8; }
+        .info-card a { color: var(--primary); font-weight: 500; }
+
+        .contact-form h2 { font-size: 28px; font-weight: 700; margin-bottom: 30px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 500; margin-bottom: 8px; color: var(--text-dark); }
+        .form-group input, .form-group textarea { width: 100%; padding: 14px 18px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; font-family: inherit; transition: border-color 0.2s; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+        .form-group textarea { min-height: 150px; resize: vertical; }
+        .contact-form .btn { width: 100%; padding: 16px; }
+
+        .map-section { margin-top: 60px; }
+        .map-section h2 { font-size: 28px; font-weight: 700; margin-bottom: 25px; text-align: center; }
+        .map-container { border-radius: 16px; overflow: hidden; height: 400px; background: var(--primary-light); }
+        .map-container iframe { width: 100%; height: 100%; border: 0; }
+
+        .footer { background: #1a1a1a; color: var(--white); padding: 60px 20px 30px; }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+        .footer-brand p { color: #999; margin-top: 15px; line-height: 1.7; }
+        .footer h4 { font-size: 16px; font-weight: 600; margin-bottom: 20px; }
+        .footer ul { list-style: none; }
+        .footer li { margin-bottom: 12px; }
+        .footer a { color: #999; transition: color 0.2s; }
+        .footer a:hover { color: var(--primary); }
+        .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 30px; border-top: 1px solid #333; text-align: center; color: #666; font-size: 14px; }
+
+        @media (max-width: 992px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-inner { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav, .header-actions { display: none; }
+            .mobile-toggle { display: flex; }
+            .page-header h1 { font-size: 32px; }
+            .page-header { padding: 40px 20px; }
+            .content-section { padding: 50px 20px; }
+            .footer-inner { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">Walk-ins welcome! No appointment needed. <a href="/services/ekg-walk-in/">Learn more →</a></div>
+
+    <header class="header">
+        <div class="header-inner">
+            <a href="/" class="logo"><img src="/wp-content/images/vanguard-logo.png" alt="Vanguard Clinic" height="55"></a>
+            <nav class="nav">
+                <a href="/">Home</a>
+                <a href="/about-us/">About Us</a>
+                <a href="/services/">Services</a>
+                <a href="/contact-us/">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a href="/contact-us/" class="btn btn-outline">Find Clinic</a>
+                <a href="https://vanguardpharmacy.ca/" class="btn btn-primary" target="_blank">Vanguard Pharmacy</a>
+            </div>
+            <div class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></div>
+        </div>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="/">Home</a>
+            <a href="/about-us/">About Us</a>
+            <a href="/services/">Services</a>
+            <a href="/contact-us/">Contact</a>
+            <a href="/contact-us/" class="btn btn-outline">Find Clinic</a>
+            <a href="https://vanguardpharmacy.ca/" class="btn btn-primary" target="_blank">Vanguard Pharmacy</a>
+        </nav>
+    </header>
+
+    <section class="page-header">
+        <h1>Contact Us</h1>
+        <p>We're here to help. Reach out to us with any questions.</p>
+    </section>
+
+    <section class="content-section">
+        <div class="content-inner">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Get in Touch</h2>
+                    <div class="info-card">
+                        <h3>📍 Georgetown Location</h3>
+                        <p>400 Guelph St, Unit 3<br>Georgetown, Ontario L7G 0J2</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>📍 Hanover Location <span style="background: #ff6b35; color: white; padding: 2px 8px; border-radius: 10px; font-size: 11px; margin-left: 8px;">Coming Soon</span></h3>
+                        <p>223 10th St<br>Hanover, Ontario N4N 1P2</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>📞 Phone</h3>
+                        <p><a href="tel:+12893441144">(289) 344-1144</a></p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🕐 Hours</h3>
+                        <p>Monday - Friday: 9:00 AM - 5:00 PM<br>Saturday: 10:00 AM - 2:00 PM<br>Sunday: Closed</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>✉️ Email</h3>
+                        <p><a href="mailto:info@vanguardclinics.ca">info@vanguardclinics.ca</a></p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h2>Send Us a Message</h2>
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                        <input type="hidden" name="_subject" value="New Contact Form Submission - Vanguard Clinic">
+                        <input type="hidden" name="_next" value="https://vanguardclinics.ca/contact-us/?submitted=true">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(XXX) XXX-XXXX">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="How can we help you?" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+            <div class="map-section">
+                <h2>Find Us</h2>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2894.5!2d-79.9245!3d43.6558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b6197f5d7e8a1%3A0x8f2e4c5d6a7b8c9d!2s400%20Guelph%20St%2C%20Georgetown%2C%20ON%20L7G%200J2!5e0!3m2!1sen!2sca!4v1" allowfullscreen="" loading="lazy" title="Vanguard Clinic Georgetown Location - 400 Guelph St"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="/wp-content/images/vanguard-logo.png" alt="Vanguard Clinic" height="40" style="filter: brightness(0) invert(1);">
+                <p>Your trusted partner in health. Providing quality walk-in clinic services for the Georgetown community.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/about-us/">About Us</a></li>
+                    <li><a href="/services/">Services</a></li>
+                    <li><a href="/contact-us/">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="/services/ekg-walk-in/">Walk-In Clinic</a></li>
+                    <li><a href="/services/family-practice/">Family Practice</a></li>
+                    <li><a href="/services/childrens-urgent-care/">Children's Urgent Care</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/terms-of-use/">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> Vanguard Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('mobileToggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.getElementById('mobileNav').classList.toggle('active');
+        });
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
